@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    #one,#two,button{
+        margin : 5px;
+    }
+
+    </style>
+</head>
+<body>
+    <input type="text" id="one"> <br>
+    <input type="text" id="two"><br>
+    <button id="btn">click</button>
+    <div id="container"></div>
+</body>
+<script>
+    
+let globalid = 1
+    let btn = document.querySelector('#btn')
+
+    function markAsread(todoid){
+        let b = document.getElementById(todoid)
+        b.children[2].innerHTML = "Done!"
+}
+
+    function createChild(title , description , id){
+        let parent = document.createElement('div')
+        let firstpota = document.createElement('div')
+        let secondpota = document.createElement('div')
+        let thirdpota = document.createElement('button')
+        firstpota.innerHTML = title
+        secondpota.innerHTML = description
+        
+        thirdpota.innerHTML = "mark as Done"
+        thirdpota.setAttribute("onclick" , `markAsread(${id})`)
+        parent.setAttribute('id' , id)
+        parent.appendChild(firstpota)
+        parent.appendChild(secondpota)
+        parent.appendChild(thirdpota)
+        return parent
+    }
+
+    btn.addEventListener('click' , function(){
+        let title = document.getElementById('one').value
+        let description= document.getElementById('two').value
+        let con = document.getElementById('container')
+        con.appendChild(createChild(title , description , globalid++))
+    })
+
+    
+
+
+</script>
+</html>

@@ -1,0 +1,69 @@
+
+                                       <!--  todos are coming dynamically -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    #one,#two,button{
+        margin : 5px;
+    }
+
+    </style>
+</head>
+<body>
+    <input type="text" id="one"> <br>
+    <input type="text" id="two"><br>
+    <div id="container"></div>
+</body>
+<script>
+    // todos are coming from backend randomly
+    // in every five seconds we are sending request to the backend
+    // we are displaying them on frontend while overiding earlier
+
+let globalid = 1
+    let btn = document.querySelector('#btn')
+
+    function markAsread(todoid){
+        let b = document.getElementById(todoid)
+        b.children[2].innerHTML = "Done!"
+}
+
+function fun(state)
+{
+    let parent = document.getElementById('container')
+    parent.innerHTML = ""
+ for(let i = 0; i<state.length; i++){
+   let child =  createChild(state[i].title , state[i].description , state[i].id)
+   parent.appendChild(child)
+ }   
+}
+
+    function createChild(title , description , id){
+        let parent = document.createElement('div')
+        let firstpota = document.createElement('div')
+        let secondpota = document.createElement('div')
+        let thirdpota = document.createElement('button')
+        firstpota.innerHTML = title
+        secondpota.innerHTML = description
+        
+        thirdpota.innerHTML = "mark as Done"
+        thirdpota.setAttribute("onclick" , `markAsread(${id})`)
+        parent.setAttribute('id' , id)
+        parent.appendChild(firstpota)
+        parent.appendChild(secondpota)
+        parent.appendChild(thirdpota)
+        return parent
+    }
+
+    window.setInterval( async function(){
+       let response = await fetch('http://localhost:3000/')
+        let res2 = await response.json()
+        fun(res2.todo)
+    },5000)
+    
+</script>
+</html>
